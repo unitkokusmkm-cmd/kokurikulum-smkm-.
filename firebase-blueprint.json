@@ -1,0 +1,392 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile for SMK Mergong Kokurikulum portal.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "guru"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Authorized teacher/staff record for accessing SMK Mergong Kokurikulum dashboard.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "status", "addedBy", "createdAt", "updatedAt"]
+    },
+    "AccessRequest": {
+      "title": "AccessRequest",
+      "description": "Teacher access request awaiting admin approval.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "jawatan": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "jawatan", "status", "createdAt", "updatedAt"]
+    },
+    "KokurikulumUnit": {
+      "title": "KokurikulumUnit",
+      "description": "A co-curricular unit belonging to one of the 4 folders at SMK Mergong.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "enum": ["smk-mergong"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["badan_beruniform", "kelab_persatuan", "sukan_permainan", "rumah_sukan"] },
+        "order": { "type": "number" },
+        "hasPerlembagaan": { "type": "boolean" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "name", "category", "order", "hasPerlembagaan", "authorUid", "createdAt", "updatedAt"]
+    },
+    "UnitConstitution": {
+      "title": "UnitConstitution",
+      "description": "Perlembagaan for Badan Beruniform, Kelab & Persatuan, and Sukan & Permainan.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "enum": ["smk-mergong"] },
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "year": { "type": "number" },
+        "namaUnit": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "matlamat": { "type": "string", "maxLength": 4000 },
+        "keahlian": { "type": "string", "maxLength": 4000 },
+        "jawatankuasa": { "type": "string", "maxLength": 4000 },
+        "kewangan": { "type": "string", "maxLength": 4000 },
+        "peraturan": { "type": "string", "maxLength": 4000 },
+        "pindaan": { "type": "string", "maxLength": 4000 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "unitId", "year", "namaUnit", "matlamat", "keahlian", "jawatankuasa", "kewangan", "peraturan", "pindaan", "authorUid", "createdAt", "updatedAt"]
+    },
+    "UnitMeeting": {
+      "title": "UnitMeeting",
+      "description": "Minit Mesyuarat for a Kokurikulum unit with live document preview.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "enum": ["smk-mergong"] },
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "year": { "type": "number" },
+        "bilangan": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tajuk": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "tarikh": { "type": "string", "maxLength": 40 },
+        "masa": { "type": "string", "maxLength": 60 },
+        "tempat": { "type": "string", "maxLength": 160 },
+        "kehadiranGuru": { "type": "string", "maxLength": 1500 },
+        "kehadiranMurid": { "type": "string", "maxLength": 200 },
+        "perutusan": { "type": "string", "maxLength": 4000 },
+        "perkaraBerbangkit": { "type": "string", "maxLength": 4000 },
+        "laporanAktiviti": { "type": "string", "maxLength": 4000 },
+        "halLain": { "type": "string", "maxLength": 4000 },
+        "penangguhan": { "type": "string", "maxLength": 1000 },
+        "disediakanOleh": { "type": "string", "maxLength": 120 },
+        "disemakOleh": { "type": "string", "maxLength": 120 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "unitId", "year", "bilangan", "tajuk", "tarikh", "masa", "tempat", "kehadiranGuru", "kehadiranMurid", "perutusan", "perkaraBerbangkit", "laporanAktiviti", "halLain", "penangguhan", "disediakanOleh", "disemakOleh", "authorUid", "createdAt", "updatedAt"]
+    },
+    "UnitCommittee": {
+      "title": "UnitCommittee",
+      "description": "Senarai Ahli Jawatankuasa (Guru Penasihat & AJK Murid) for a unit.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "enum": ["smk-mergong"] },
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "year": { "type": "number" },
+        "jawatan": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nama": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "kelas": { "type": "string", "maxLength": 60 },
+        "kategori": { "type": "string", "enum": ["guru", "murid"] },
+        "order": { "type": "number" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "unitId", "year", "jawatan", "nama", "kelas", "kategori", "order", "authorUid", "createdAt", "updatedAt"]
+    },
+    "UnitPlan": {
+      "title": "UnitPlan",
+      "description": "Perancangan Tahunan item for a Kokurikulum unit.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "enum": ["smk-mergong"] },
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "year": { "type": "number" },
+        "bulan": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "minggu": { "type": "string", "maxLength": 40 },
+        "aktiviti": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "objektif": { "type": "string", "maxLength": 1000 },
+        "sasaran": { "type": "string", "maxLength": 200 },
+        "guruBertanggungjawab": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["Dirancang", "Sedang Jalan", "Selesai"] },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "unitId", "year", "bulan", "minggu", "aktiviti", "objektif", "sasaran", "guruBertanggungjawab", "status", "authorUid", "createdAt", "updatedAt"]
+    },
+    "UnitStudent": {
+      "title": "UnitStudent",
+      "description": "Student roster by class and meeting attendance map for a Kokurikulum unit.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "enum": ["smk-mergong"] },
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "year": { "type": "number" },
+        "nama": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "kelas": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "noKp": { "type": "string", "maxLength": 30 },
+        "jantina": { "type": "string", "enum": ["L", "P"] },
+        "attendance": { "type": "object" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "unitId", "year", "nama", "kelas", "noKp", "jantina", "attendance", "authorUid", "createdAt", "updatedAt"]
+    },
+    "UnitOpr": {
+      "title": "UnitOpr",
+      "description": "Rekod Perjumpaan Mingguan (One Page Report / OPR) with real-time preview.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "enum": ["smk-mergong"] },
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "year": { "type": "number" },
+        "bilangan": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "tajuk": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "tarikh": { "type": "string", "maxLength": 40 },
+        "masa": { "type": "string", "maxLength": 60 },
+        "tempat": { "type": "string", "maxLength": 160 },
+        "kehadiranLelaki": { "type": "number" },
+        "kehadiranPerempuan": { "type": "number" },
+        "jumlahAhli": { "type": "number" },
+        "objektif": { "type": "string", "maxLength": 2500 },
+        "aktiviti": { "type": "string", "maxLength": 3500 },
+        "kekuatan": { "type": "string", "maxLength": 2000 },
+        "penambahbaikan": { "type": "string", "maxLength": 2000 },
+        "guruPelapor": { "type": "string", "maxLength": 120 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "unitId", "year", "bilangan", "tajuk", "tarikh", "masa", "tempat", "kehadiranLelaki", "kehadiranPerempuan", "jumlahAhli", "objektif", "aktiviti", "kekuatan", "penambahbaikan", "guruPelapor", "imageUrl", "authorUid", "createdAt", "updatedAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Student participation and achievement record across units or school-wide.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "enum": ["smk-mergong"] },
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unitName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["badan_beruniform", "kelab_persatuan", "sukan_permainan", "rumah_sukan"] },
+        "year": { "type": "number" },
+        "namaMurid": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "kelas": { "type": "string", "maxLength": 60 },
+        "namaProgram": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "tarikh": { "type": "string", "maxLength": 40 },
+        "peringkat": { "type": "string", "enum": ["Sekolah", "Daerah", "Negeri", "Kebangsaan", "Antarabangsa"] },
+        "pencapaian": { "type": "string", "enum": ["Johan", "Naib Johan", "Ketiga", "Saguhati", "Penyertaan"] },
+        "catatan": { "type": "string", "maxLength": 1000 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "unitId", "unitName", "category", "year", "namaMurid", "kelas", "namaProgram", "tarikh", "peringkat", "pencapaian", "catatan", "authorUid", "createdAt", "updatedAt"]
+    },
+    "OrgMember": {
+      "title": "OrgMember",
+      "description": "Struktur Organisasi Unit Kokurikulum SMK Mergong.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "enum": ["smk-mergong"] },
+        "year": { "type": "number" },
+        "nama": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "jawatan": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "bahagian": { "type": "string", "enum": ["Pentadbiran", "Penyelaras", "Setiausaha", "AJK"] },
+        "order": { "type": "number" },
+        "slotKey": { "type": "string", "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 60000 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "year", "nama", "jawatan", "bahagian", "order", "authorUid", "createdAt", "updatedAt"]
+    },
+    "PajskRecord": {
+      "title": "PajskRecord",
+      "description": "PAJSK assessment record per student per year.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "enum": ["smk-mergong"] },
+        "year": { "type": "number" },
+        "namaMurid": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "kelas": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "unitBeruniform": { "type": "string", "maxLength": 120 },
+        "kelabPersatuan": { "type": "string", "maxLength": 120 },
+        "sukanPermainan": { "type": "string", "maxLength": 120 },
+        "jawatan": { "type": "string", "maxLength": 100 },
+        "kehadiranPeratus": { "type": "number" },
+        "peringkat": { "type": "string", "enum": ["Sekolah", "Daerah", "Negeri", "Kebangsaan", "Antarabangsa"] },
+        "pencapaian": { "type": "string", "enum": ["Johan", "Naib Johan", "Ketiga", "Saguhati", "Penyertaan"] },
+        "skorMarkah": { "type": "number" },
+        "gred": { "type": "string", "enum": ["A", "B", "C", "D", "E"] },
+        "catatan": { "type": "string", "maxLength": 500 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "year", "namaMurid", "kelas", "unitBeruniform", "kelabPersatuan", "sukanPermainan", "jawatan", "kehadiranPeratus", "peringkat", "pencapaian", "skorMarkah", "gred", "catatan", "authorUid", "createdAt", "updatedAt"]
+    },
+    "PajskMaterial": {
+      "title": "PajskMaterial",
+      "description": "Uploaded PAJSK GPS materials by year (2023-2027) and GPS category.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "enum": ["smk-mergong"] },
+        "year": { "type": "number" },
+        "category": { "type": "string", "enum": ["gps_keseluruhan", "gps_badan_beruniform", "gps_sukan_permainan", "gps_kelab_persatuan"] },
+        "tajuk": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "nilaiGps": { "type": "string", "maxLength": 40 },
+        "catatan": { "type": "string", "maxLength": 1000 },
+        "fileName": { "type": "string", "maxLength": 240 },
+        "fileMimeType": { "type": "string", "maxLength": 120 },
+        "fileData": { "type": "string", "maxLength": 750000 },
+        "externalUrl": { "type": "string", "maxLength": 500 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "year", "category", "tajuk", "nilaiGps", "catatan", "fileName", "fileMimeType", "fileData", "externalUrl", "authorUid", "createdAt", "updatedAt"]
+    },
+    "PajskGpsTrend": {
+      "title": "PajskGpsTrend",
+      "description": "Annual PAJSK GPS achievement scores for trend chart (2023-2026 baseline + 2027 and onward manual entries).",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "enum": ["smk-mergong"] },
+        "year": { "type": "number" },
+        "gpsScore": { "type": "number" },
+        "catatan": { "type": "string", "maxLength": 300 },
+        "isManual": { "type": "boolean" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "year", "gpsScore", "catatan", "isManual", "authorUid", "createdAt", "updatedAt"]
+    },
+    "Circular": {
+      "title": "Circular",
+      "description": "Pekeliling / Surat Pekeliling Ikhtisas (SPI) Kokurikulum.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "enum": ["smk-mergong"] },
+        "year": { "type": "number" },
+        "noRujukan": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tajuk": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "tarikh": { "type": "string", "maxLength": 40 },
+        "kategori": { "type": "string", "enum": ["SPI KPM", "Pekeliling JPN", "Surat Siaran Sekolah", "Garis Panduan"] },
+        "ringkasan": { "type": "string", "maxLength": 2000 },
+        "pautan": { "type": "string", "maxLength": 500 },
+        "fileName": { "type": "string", "maxLength": 240 },
+        "fileMimeType": { "type": "string", "maxLength": 120 },
+        "fileData": { "type": "string", "maxLength": 750000 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "year", "noRujukan", "tajuk", "tarikh", "kategori", "ringkasan", "pautan", "authorUid", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account documents."
+    },
+    "/staff/{uid}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Authorized staff list managed by admins."
+    },
+    "/accessRequests/{uid}": {
+      "schema": { "$ref": "#/entities/AccessRequest" },
+      "description": "Teacher access requests pending admin review."
+    },
+    "/units/{unitId}": {
+      "schema": { "$ref": "#/entities/KokurikulumUnit" },
+      "description": "Editable list of Kokurikulum units across the 4 folders."
+    },
+    "/unitConstitutions/{docId}": {
+      "schema": { "$ref": "#/entities/UnitConstitution" },
+      "description": "Perlembagaan documents for eligible unit categories."
+    },
+    "/unitMeetings/{meetingId}": {
+      "schema": { "$ref": "#/entities/UnitMeeting" },
+      "description": "Minit Mesyuarat records per unit and year."
+    },
+    "/unitCommittees/{ajkId}": {
+      "schema": { "$ref": "#/entities/UnitCommittee" },
+      "description": "Senarai Ahli Jawatankuasa records per unit and year."
+    },
+    "/unitPlans/{planId}": {
+      "schema": { "$ref": "#/entities/UnitPlan" },
+      "description": "Perancangan Tahunan entries per unit and year."
+    },
+    "/unitStudents/{studentId}": {
+      "schema": { "$ref": "#/entities/UnitStudent" },
+      "description": "Student roster by class and meeting attendance per unit and year."
+    },
+    "/unitOprs/{oprId}": {
+      "schema": { "$ref": "#/entities/UnitOpr" },
+      "description": "Rekod Perjumpaan Mingguan (OPR) per unit and year."
+    },
+    "/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Student participation and achievements across units and years."
+    },
+    "/orgMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/OrgMember" },
+      "description": "Struktur Organisasi Unit Kokurikulum SMK Mergong."
+    },
+    "/pajskRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/PajskRecord" },
+      "description": "PAJSK records per student per year."
+    },
+    "/pajskMaterials/{materialId}": {
+      "schema": { "$ref": "#/entities/PajskMaterial" },
+      "description": "Uploaded PAJSK GPS reports and materials for 2023-2027."
+    },
+    "/pajskGpsTrends/{trendId}": {
+      "schema": { "$ref": "#/entities/PajskGpsTrend" },
+      "description": "Annual PAJSK GPS achievement trend entries (2023-2027 and onward)."
+    },
+    "/circulars/{circularId}": {
+      "schema": { "$ref": "#/entities/Circular" },
+      "description": "Pekeliling / SPI repository."
+    }
+  }
+}

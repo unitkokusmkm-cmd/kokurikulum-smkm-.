@@ -1,0 +1,8 @@
+{
+  "name": "Remix Portal Unit Kokurikulum SMK Mergong",
+  "description": "Dashboard rasmi pengurusan Unit Kokurikulum SMK Mergong, Alor Setar, Kedah bagi Tahun 2026 dan Tahun 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
